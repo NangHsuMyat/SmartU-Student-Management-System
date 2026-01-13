@@ -5,13 +5,13 @@
     $id = $_POST['id'];
 
   if($_POST['id']){
-    $sql = mysqli_query($conn, "SELECT * From student_info left join program on student_info.PROGRAM = program.PROGRAM_ID where STUDENT_ID = '$id'");
+    $sql = mysqli_query($conn, "SELECT * From student_info  join program on student_info.PROGRAM = program.PROGRAM_ID where STUDENT_ID = '$id'");
     while($row = mysqli_fetch_assoc($sql)){
      ?>
          <input type="hidden" name="id" value="<?php echo $id ?>"
          <div class="row">
          <div class="col-md-5 text-right">
-         <label>LRN:</label>
+         <label>Student ID:</label>
          </div>
          <div class="col-md-2 text-left">
           <?php echo $row['LRN_NO'] ?>
@@ -26,7 +26,7 @@
          <label>Name:</label>
          </div>
          <div class="col-md-4 text-left">
-         <?php echo $row['LASTNAME'].", ".$row['FIRSTNAME']." ".$row['MIDDLENAME']; ?>
+         <?php echo $row['FIRSTNAME']." ".$row['MIDDLENAME']." ".$row['LASTNAME']; ?>
     
           </div>
         </div>
@@ -102,7 +102,7 @@
 
         <div class="row">
          <div class="col-md-5 text-right">
-         <label>Intermediate Course Completed:</label>
+         <label>Matriculation Completed:</label>
          </div>
          <div class="col-md-2 text-left">
           <?php echo $row['INT_COURSE_COMP'] ?>
@@ -111,10 +111,19 @@
           </div>
 
          </div>
-
          <div class="row">
          <div class="col-md-5 text-right">
-         <label>Total no. of years:</label>
+         <label>Matriculation Roll No:</label>
+         </div>
+         <div class="col-md-4 text-left">
+          <?php echo $row['Mar_Roll_No'] ?>
+          <label></label>
+            
+          </div>
+    </div>
+         <div class="row">
+         <div class="col-md-5 text-right">
+         <label>Total No of Year:</label>
          </div>
          <div class="col-md-2 text-left">
           <?php echo $row['TOTAL_NO_OF_YEARS'] ?>
@@ -137,7 +146,7 @@
 
          <div class="row">
          <div class="col-md-5 text-right">
-         <label>General Average:</label>
+         <label>Matriculation Score:</label>
          </div>
          <div class="col-md-2 text-left">
          <?php echo $row['GEN_AVE'] ?>
@@ -148,7 +157,7 @@
          </div>
          <div class="row">
          <div class="col-md-5 text-right">
-         <label>Curriculum Enrolled:</label>
+         <label>Semester Enrolled:</label>
          </div>
          <div class="col-md-2 text-left">
          <?php echo $row['PROGRAM'] ?>

@@ -5,23 +5,27 @@ include 'db.php';
 	$fname = $_POST['fname'];
 	$lname = $_POST['lname'];
 	$user = $_POST['user'];
-	$pwd = $_POST['pwd'];
-	$type = $_POST['type'];
+	$pwd = md5($_POST['pwd']);
+	
 	$current = $_POST['admin'];
 
 	$query = mysqli_query($conn,"SELECT * FROM user WHERE USER_ID = '$id'");
 	$row = mysqli_fetch_assoc($query);
-	if($current == $row['PASSWORD'] ){
+	if(md5($current) == $row['PASSWORD'] ){
 
-		$sql = mysqli_query($conn,"UPDATE user Set FIRSTNAME = '$fname', LASTNAME = '$lname', USER= '$user', PASSWORD = '$pwd', USER_TYPE= '$type' Where USER_ID= '$id'");
-			echo "<script>
-			alert('Account updated successfully');
-			 location.replace(document.referrer);
-			</script>";
-	}
-	
-
-}
-	
+		$sql = mysqli_query($conn,"UPDATE user Set FIRSTNAME = '$fname', LASTNAME = '$lname', USER= '$user', PASSWORD = '$pwd' Where USER_ID= '$id'");
+		mysqli_query($conn,"INSERT INTO history_log (transaction,user_id,date_added)VALUES('logged in','$id',NOW()) ");
+	if ($sql) {
+            echo "<script>
+                alert('Account updated successfully');
+                location.replace(document.referrer);
+            </script>";
+        } else {
+            echo "<script>alert('Update failed'); history.back();</script>";
+        }
+    } else {
+        echo "<script>alert('Current password is incorrect'); history.back();</script>";
+    }
 	mysqli_close($conn);
+}
 ?>

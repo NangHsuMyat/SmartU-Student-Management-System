@@ -54,7 +54,7 @@
 			<tr>
 				<td style="width:600px;font-size:12px">
 					<label for="">Name:&nbsp&nbsp&nbsp&nbsp&nbsp</label>
-					<b style="font-size:17px;text-transform: uppercase;"><?php echo $row['LASTNAME'].", " .  $row['FIRSTNAME']. " " .  substr("$mid",0,1) . "."; ?></b>
+					<b style="font-size:17px;text-transform: uppercase;"><?php echo $row['FIRSTNAME']." " .  $row['LASTNAME']. " " .  substr("$mid",0,1) . "."; ?></b>
 					<br>
 					<label for="">Place of Birth:&nbsp&nbsp&nbsp&nbsp&nbsp</label>
 					<h style="font-size:15px"><?php echo $row['BIRTH_PLACE'] ?></h>

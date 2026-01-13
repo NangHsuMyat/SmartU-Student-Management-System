@@ -85,7 +85,7 @@
     ?>
       <tr>
 
-        <td><?php echo $row2['LASTNAME'] . ' ' . $row2['FIRSTNAME']. ' ' . $row2['MIDDLENAME'] ?></td>
+        <td><?php echo $row2['FIRSTNAME'] . ' ' . $row2['MIDDLENAME']. ' ' . $row2['LASTNAME'] ?></td>
         <td><?php echo $row2['PROGRAM'] ?></td>
         <td><?php echo $row['grade'] ?></td>
         <td><?php echo $row['SECTION'] ?></td>

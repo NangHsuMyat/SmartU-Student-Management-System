@@ -32,13 +32,13 @@ success:function(data)
        <div class="col-md-8">
        <div class="panel panel-default">
         <div class="panel-heading">
-          <h3 class="panel-title">List of Curriculum</h3>
+          <h3 class="panel-title">List of Semester</h3>
         </div> 
         <div class="panel-body">     
   <table id="students" class="table table-hover table-bordered">
     <thead>
       <tr id="heads">
-        <th style="width:10%">Curriculum</th>
+        <th style="width:10%">Semester</th>
         <th style="width:30%">Description</th>
         <th style="width:20%"></th>
       </tr>
@@ -56,7 +56,7 @@ success:function(data)
       <input type="hidden" name="id" value="<?php echo $row['PROGRAM_ID'] ?>">
         <td><input  name="prog" type="text" style="border:0px" value="<?php echo $row['PROGRAM'] ?>"></td>
         <td><textarea  name="desc" type="text" style="border:0px;width:100%" ><?php echo $row['DESCRIPTION'] ?></textarea></td>
-        <td><center><a  data-toggle="modal" data-target="#program" data-id="<?php echo $row['PROGRAM'] ?>" id="get_sub">Subjects</a>|<button type="submit" style="border:0px;background:white" ><i class="fa fa-pencil-square" aria-hidden="true"></i> update</button></center></td>
+        <td><center><a  data-toggle="modal" data-target="#program" data-id="<?php echo $row['PROGRAM'] ?>" id="get_sub">Subjects</a>|<button type="submit" name="update" style="border:0px;background:white" ><i class="fa fa-pencil-square" aria-hidden="true"></i> update</button></center></td>
       </tr>
       </form>
       <?php
@@ -75,15 +75,15 @@ success:function(data)
             <div class="container frm-new">
       <div class="row main">
         <div class="main-login main-center">
-        <h3>Add New Curriculum</h3>
+        <h3>Add New Semester</h3>
           <form class="" method="post" >
             <input type="hidden" name="id">
             <div class="form-group">
-              <label for="sub" class="cols-sm-2 control-label">Curriculum</label>
+              <label for="sub" class="cols-sm-2 control-label">Semester</label>
               <div class="cols-sm-4">
                 <div class="input-group">
                   <input type="text" class="form-control" name="cur" id="sub"
-                  style="width:225px"  placeholder="Enter Curriculum" value="<?php if(isset($_POST['cur'])){echo $_POST['cur'];} ?>"/>
+                  style="width:225px"  placeholder="Enter Semester" value="<?php if(isset($_POST['cur'])){echo $_POST['cur'];} ?>"/>
                   <p>
             <?php if(isset($errors['cur'])){echo "<br><br><div class='erlert'><h5>" .$errors['cur']. "</h5></div>"; } ?>
             </p>

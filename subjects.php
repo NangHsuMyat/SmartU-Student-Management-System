@@ -16,7 +16,7 @@
     <thead>
       <tr>
         <th style="width:20%">Subjects</th>
-        <th style="width:10%">Applicable For</th>
+        <th style="width:10%">Semester</th>
         <th style="width:10%">Description</th>
         <th style="width:10%"></th>
       </tr>

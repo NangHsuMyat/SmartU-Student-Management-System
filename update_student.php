@@ -16,6 +16,7 @@ $sy=$_POST['sy'];
 $tny=$_POST['tny'];
 $ave=$_POST['ave'];
 $prog = $_POST['prog'];
+$mrn=$_POST['mrn'];
 $user = $_SESSION['ID'];
 
 include 'db.php';
@@ -42,7 +43,8 @@ $search_query = mysqli_query($conn, "SELECT * FROM student_info WHERE LRN_NO = '
 			 DATE_OF_BIRTH ='$dob',
 			 ADDRESS ='$address',
 			 GENDER ='$gender',
-			 PROGRAM =	'$prog'
+			 PROGRAM =	'$prog',
+			 Mar_Roll_No='$mrn'
 			 	where STUDENT_ID = '$id' ";
 
 		if (mysqli_query($conn, $sql)) {

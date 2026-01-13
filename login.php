@@ -10,7 +10,7 @@
     <meta name="author" content="">
     <link rel="icon" href="images/logo.jpg">
 
-    <title>CHMSC Student Management System</title>
+    <title>Smart U Student Management System</title>
 
     <link href="css/bootstrap.min.css" rel="stylesheet">
     <link href="asset/css/style.css" rel="stylesheet">
@@ -36,29 +36,30 @@
   border-radius: 20px;
   padding: 30px;
   width: 500px;
-  background-color: white;
+  background-color:#007bff;
   left:500px;
   top:250px;
  } 
  .erlert{
   display:block;
   border-radius:5px;
-  background-color:rgba(230, 103, 42, 0.37);
+  background-color:#fff;
+  color:red;
   padding: 5px;
 }
     </style>
   </head>
-<body style="background-color: orange">
+<body style="background-color:#fff;" >
   
 
 <div class="container-fluid">
-<img src="chmsc.png">
+<img src="images/logo.png" style="width:200px;height:200px;boder-radius:50%; margin-top:20px;">
   <div class="login-form" id="login_modal" role="dialog" >
 <center><h1>Smart U</h1></center>
 
-  <form class="form-horizontal" method="post">
+  <form class="form-horizontal" method="post" class="btn btn-primary" >
     <div class="form-group">
-      <label class="control-label col-sm-2" for="user">User:</label>
+      <label class="control-label col-sm-2" for="user">User Name:</label>
       <div class="col-md-10">
       <div class="input-group">
       <span class="input-group-addon"><i class="fa fa-user fa" aria-hidden="true"></i></span>
@@ -79,7 +80,7 @@
     <div class="form-group">        
       <div class="col-md-offset-9  col-md-12">
       <!--<button type="button" class="btn btn-default" data-toggle="modal" data-target="#myModal">Create New</button>-->
-        <button type="hidden"  class="btn btn-warning">Login</button>
+        <button type="hidden"  class="btn btn-info">Login</button>
        
       </div>
     </div>

@@ -1,0 +1,865 @@
+-- phpMyAdmin SQL Dump
+-- version 5.2.1
+-- https://www.phpmyadmin.net/
+--
+-- Host: localhost
+-- Generation Time: Mar 09, 2024 at 05:53 AM
+-- Server version: 10.4.28-MariaDB
+-- PHP Version: 8.2.4
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Database: `grading_db`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `advisers`
+--
+
+CREATE TABLE `advisers` (
+  `adviser_id` int(10) NOT NULL,
+  `name` varchar(50) NOT NULL,
+  `grade_id` varchar(5) NOT NULL,
+  `section` varchar(20) NOT NULL,
+  `program` varchar(5) NOT NULL,
+  `school_year` varchar(10) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `attendance`
+--
+
+CREATE TABLE `attendance` (
+  `ATT_ID` int(30) NOT NULL,
+  `STUDENT_ID` int(30) NOT NULL,
+  `SYI_ID` int(30) NOT NULL,
+  `MONTH` varchar(15) NOT NULL,
+  `DAYS_OF_CLASSES` int(5) NOT NULL,
+  `DAYS_PRESENT` int(5) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `attendance`
+--
+
+INSERT INTO `attendance` (`ATT_ID`, `STUDENT_ID`, `SYI_ID`, `MONTH`, `DAYS_OF_CLASSES`, `DAYS_PRESENT`) VALUES
+(25, 2, 3, 'June', 0, 0),
+(26, 2, 3, 'July', 0, 0),
+(27, 2, 3, 'August', 0, 0),
+(28, 2, 3, 'September', 0, 0),
+(29, 2, 3, 'October', 0, 0),
+(30, 2, 3, 'November', 0, 0),
+(31, 2, 3, 'December', 0, 0),
+(32, 2, 3, 'January', 0, 0),
+(33, 2, 3, 'February', 0, 0),
+(34, 2, 3, 'March', 0, 0),
+(35, 2, 3, 'April', 0, 0),
+(36, 2, 3, 'May', 0, 0);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `awss`
+--
+
+CREATE TABLE `awss` (
+  `id` int(200) NOT NULL,
+  `ff` int(200) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `data_b`
+--
+
+CREATE TABLE `data_b` (
+  `db_id` int(10) NOT NULL,
+  `db_name` varchar(50) NOT NULL,
+  `date_added` datetime NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `data_base`
+--
+
+CREATE TABLE `data_base` (
+  `db_id` int(10) NOT NULL,
+  `dn_name` varchar(50) NOT NULL,
+  `date_added` datetime NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `grade`
+--
+
+CREATE TABLE `grade` (
+  `grade_id` int(10) NOT NULL,
+  `grade` varchar(20) NOT NULL,
+  `status` varchar(20) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `grade`
+--
+
+INSERT INTO `grade` (`grade_id`, `grade`, `status`) VALUES
+(1, '1CST(first sem)', ''),
+(2, '1CST(second sem)', ''),
+(3, '2CS(first sem)', ''),
+(4, '2CS(second sem)', ''),
+(5, '2CT(first sem)', ''),
+(6, '2CT(second sem)', '');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `grades_per_subject`
+--
+
+CREATE TABLE `grades_per_subject` (
+  `ID` int(11) NOT NULL,
+  `STUDENT_ID` int(30) NOT NULL,
+  `YEAR` int(5) NOT NULL,
+  `SUBJECT` varchar(20) NOT NULL,
+  `PERIODIC_GRADING` int(5) NOT NULL,
+  `GRADES` int(5) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `history_log`
+--
+
+CREATE TABLE `history_log` (
+  `log_id` int(10) NOT NULL,
+  `transaction` varchar(200) NOT NULL,
+  `user_id` int(5) NOT NULL,
+  `date_added` datetime NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `history_log`
+--
+
+INSERT INTO `history_log` (`log_id`, `transaction`, `user_id`, `date_added`) VALUES
+(137, 'updated 1 in the subject list', 1, '2024-02-24 12:29:55'),
+(138, 'updated 2 in the subject list', 1, '2024-02-24 12:30:53'),
+(139, 'updated 3 in the subject list', 1, '2024-02-24 12:31:40'),
+(140, 'updated 3 in the subject list', 1, '2024-02-24 12:31:48'),
+(141, 'added CS-3124 in the subject list', 1, '2024-02-24 13:03:23'),
+(142, 'updated 3 in the subject list', 1, '2024-02-24 13:04:43'),
+(143, 'added CST-3113 in the subject list', 1, '2024-02-24 13:04:55'),
+(144, 'added CST-3131 in the subject list', 1, '2024-02-24 13:05:49'),
+(145, 'added CS-3125 in the subject list', 1, '2024-02-24 13:06:59'),
+(146, 'added CS-3156 in the subject list', 1, '2024-02-24 13:07:37'),
+(147, 'added CST-3157 in the subject list', 1, '2024-02-24 13:08:24'),
+(148, 'updated 9 in the subject list', 1, '2024-02-24 13:08:39'),
+(149, 'added CST-3157 in the subject list', 1, '2024-02-24 13:08:56'),
+(150, 'printed Promoted Student List of 2019-2020', 1, '2024-02-24 13:16:37'),
+(151, 'logged out', 1, '2024-02-24 13:17:35'),
+(152, 'logged in', 2, '2024-02-24 13:17:44'),
+(153, 'logged out', 2, '2024-02-24 13:18:03'),
+(154, 'logged in', 2, '2024-02-24 13:20:06'),
+(155, 'printed Angel Jude  permanent record', 2, '2024-02-24 13:27:03'),
+(156, 'updated 7 in the student list', 2, '2024-02-24 19:11:49'),
+(157, 'logged out', 2, '2024-02-24 19:18:00'),
+(158, 'logged in', 1, '2024-02-24 19:18:07'),
+(159, 'updated 2019-2020 as the current school year ', 1, '2024-02-24 19:35:29'),
+(160, 'updated 2021-2022 as the current school year ', 1, '2024-02-24 19:35:43'),
+(161, 'updated 2019-2020 as the current school year ', 1, '2024-02-24 19:36:49'),
+(162, 'printed Promoted Student List of 2019-2020', 1, '2024-02-24 19:47:58'),
+(163, 'printed Promoted Student List of 2019-2020', 1, '2024-02-24 19:48:10'),
+(164, 'printed Promoted Student List of 2019-2020', 1, '2024-02-24 19:49:14'),
+(165, 'printed Retained Student List of 2019-2020', 1, '2024-02-24 19:49:27'),
+(166, 'printed Promoted Student List of 2019-2020', 1, '2024-02-24 19:49:35'),
+(167, 'updated 1 in the student list', 1, '2024-02-24 19:51:48'),
+(168, 'updated 2018-2019 as the current school year ', 1, '2024-02-24 20:01:31'),
+(169, 'printed Promoted Student List of 2019-2020', 1, '2024-02-24 20:01:54'),
+(170, 'added Htet Hein as new student', 1, '2024-02-24 20:05:03'),
+(171, 'updated 8 in the student list', 1, '2024-02-24 20:13:44'),
+(172, 'added Thu  Hein as new student', 1, '2024-02-24 20:24:51'),
+(173, 'printed Retained Student List of 2019-2020', 1, '2024-02-24 21:29:40'),
+(174, 'printed Promoted Student List of 2019-2020', 1, '2024-02-24 21:30:04'),
+(175, 'updated 3 in the student list', 1, '2024-02-24 21:37:02'),
+(176, 'updated 3 in the student list', 1, '2024-02-24 21:55:11'),
+(177, 'printed Promoted Student List of 2019-2020', 1, '2024-02-25 12:06:11'),
+(178, 'logged in', 1, '2024-02-25 13:11:06'),
+(179, 'printed Promoted Student List of 2019-2020', 1, '2024-02-25 13:11:20'),
+(180, 'updated 4 in the subject list', 1, '2024-02-25 13:39:37'),
+(181, 'updated 7 in the subject list', 1, '2024-02-25 13:39:44'),
+(182, 'updated 8 in the subject list', 1, '2024-02-25 13:39:53'),
+(183, 'updated 3 in the subject list', 1, '2024-02-25 13:40:02'),
+(184, 'updated 5 in the subject list', 1, '2024-02-25 13:40:12'),
+(185, 'updated 1 in the subject list', 1, '2024-02-25 13:40:23'),
+(186, 'updated 6 in the subject list', 1, '2024-02-25 13:40:45'),
+(187, 'updated 2 in the subject list', 1, '2024-02-25 13:40:56'),
+(188, 'updated 9 in the subject list', 1, '2024-02-25 13:41:07'),
+(189, 'updated 10 in the subject list', 1, '2024-02-25 13:41:17'),
+(190, 'added CST-2211 in the subject list', 1, '2024-02-25 13:42:16'),
+(191, 'added CST-2211 in the subject list', 1, '2024-02-25 13:42:49'),
+(192, 'added CST-2242 in the subject list', 1, '2024-02-25 13:43:22'),
+(193, 'added CST-2242 in the subject list', 1, '2024-02-25 13:43:45'),
+(194, 'added CST-2223 in the subject list', 1, '2024-02-25 13:44:36'),
+(195, 'added CST-2223 in the subject list', 1, '2024-02-25 13:44:54'),
+(196, 'added CT-2234 in the subject list', 1, '2024-02-25 13:45:35'),
+(197, 'added CT-2235 in the subject list', 1, '2024-02-25 13:46:46'),
+(198, 'added CT-2234 in the subject list', 1, '2024-02-25 13:48:26'),
+(199, 'added CS-2254 in the subject list', 1, '2024-02-25 14:29:07'),
+(200, 'added CS-2205 in the subject list', 1, '2024-02-25 14:29:58'),
+(201, 'added CT-3134 in the subject list', 1, '2024-02-25 14:31:06'),
+(202, 'added CT-3135 in the subject list', 1, '2024-02-25 14:31:28'),
+(203, 'added CT-3136 in the subject list', 1, '2024-02-25 14:32:12'),
+(204, 'added CST-3131 in the subject list', 1, '2024-02-25 14:33:22'),
+(205, 'added CST-3131 in the subject list', 1, '2024-02-25 14:33:39'),
+(206, 'added CST-3157 in the subject list', 1, '2024-02-25 14:35:12'),
+(207, 'added CST-3157 in the subject list', 1, '2024-02-25 14:35:27'),
+(208, 'added CST-3142 in the subject list', 1, '2024-02-25 14:36:29'),
+(209, 'added E-2101 in the subject list', 1, '2024-02-25 14:38:01'),
+(210, 'added E-2101 in the subject list', 1, '2024-02-25 14:38:16'),
+(211, 'added CST-2124 in the subject list', 1, '2024-02-25 14:38:47'),
+(212, 'added CST-2124 in the subject list', 1, '2024-02-25 14:39:12'),
+(213, 'updated 32 in the subject list', 1, '2024-02-25 14:39:38'),
+(214, 'updated 33 in the subject list', 1, '2024-02-25 14:39:52'),
+(215, 'added CST-2142 in the subject list', 1, '2024-02-25 14:40:23'),
+(216, 'added CST-2142 in the subject list', 1, '2024-02-25 14:40:38'),
+(217, 'added CST-2133 in the subject list', 1, '2024-02-25 14:41:10'),
+(218, 'added CST-2133 in the subject list', 1, '2024-02-25 14:41:25'),
+(219, 'added CST-2124 in the subject list', 1, '2024-02-25 14:42:00'),
+(220, 'added CST-2124 in the subject list', 1, '2024-02-25 14:42:20'),
+(221, 'added CST-2155 in the subject list', 1, '2024-02-25 14:43:40'),
+(222, 'updated 40 in the subject list', 1, '2024-02-25 14:44:02'),
+(223, 'added CST-2155 in the subject list', 1, '2024-02-25 14:44:37'),
+(224, 'added Mg Mg Hein as new student', 1, '2024-02-25 14:50:05'),
+(225, 'updated 10 in the student list', 1, '2024-02-25 14:51:08'),
+(226, 'added Phue Ei as new student', 1, '2024-02-25 14:55:41'),
+(227, 'updated 11 in the student list', 1, '2024-02-25 14:57:44'),
+(228, 'added Khun Ko as new student', 1, '2024-02-25 14:59:22'),
+(229, 'updated 1 in the student list', 1, '2024-02-25 15:06:10'),
+(230, 'printed Promoted Student List of 2019-2020', 1, '2024-02-25 15:19:42'),
+(231, 'printed Retained Student List of 2019-2020', 1, '2024-02-25 15:19:53'),
+(232, 'logged out', 1, '2024-02-26 21:52:16'),
+(233, 'logged in', 1, '2024-02-26 21:52:59'),
+(234, 'logged out', 1, '2024-02-26 21:53:29'),
+(235, 'logged in', 4, '2024-02-26 21:53:39'),
+(236, 'logged out', 4, '2024-02-27 18:29:09'),
+(237, 'logged in', 1, '2024-02-27 18:29:17'),
+(238, 'updated 1 in the grades list', 1, '2024-02-27 18:30:18'),
+(239, 'updated 2 in the grades list', 1, '2024-02-27 18:32:43'),
+(240, 'updated 3 in the grades list', 1, '2024-02-27 18:33:03'),
+(241, 'updated 4 in the grades list', 1, '2024-02-27 18:33:19'),
+(242, 'updated 5 in the grades list', 1, '2024-02-27 18:33:37'),
+(243, 'updated 1 in the grades list', 1, '2024-02-27 18:37:38'),
+(244, 'updated 2 in the grades list', 1, '2024-02-27 18:37:44'),
+(245, 'updated 2 in the student list', 1, '2024-02-27 19:12:45'),
+(246, 'updated 12 in the student list', 1, '2024-02-27 19:17:46'),
+(247, 'updated 5 in the grades list', 1, '2024-02-29 09:57:47'),
+(248, 'logged in', 1, '2024-02-29 10:02:51'),
+(249, 'logged in', 1, '2024-02-29 12:50:01'),
+(250, 'logged in', 1, '2024-03-02 11:39:53'),
+(251, 'updated 2 in the student list', 1, '2024-03-02 11:40:13'),
+(252, 'updated 2 in the student list', 1, '2024-03-02 11:42:24'),
+(253, 'printed Kyaw Win permanent record', 1, '2024-03-02 11:46:39'),
+(254, 'logged out', 1, '2024-03-02 11:48:51'),
+(255, 'logged in', 1, '2024-03-03 09:44:12'),
+(256, 'logged in', 1, '2024-03-03 10:06:24'),
+(257, 'printed Kyaw Win permanent record', 1, '2024-03-03 10:34:27'),
+(258, 'printed Kyaw Win permanent record', 1, '2024-03-03 10:42:37'),
+(259, 'logged out', 1, '2024-03-03 14:48:39'),
+(260, 'logged in', 4, '2024-03-03 14:48:51'),
+(261, 'logged in', 1, '2024-03-03 15:03:41'),
+(262, 'logged in', 1, '2024-03-03 15:11:41'),
+(263, 'logged in', 1, '2024-03-03 15:15:40'),
+(264, 'logged out', 1, '2024-03-03 15:16:22'),
+(265, 'logged in', 4, '2024-03-03 15:16:30'),
+(266, 'logged in', 1, '2024-03-03 15:18:12'),
+(267, 'logged out', 1, '2024-03-03 15:22:06'),
+(268, 'logged in', 4, '2024-03-03 15:22:15'),
+(269, 'logged in', 4, '2024-03-03 15:29:02'),
+(270, 'logged in', 1, '2024-03-03 15:32:33'),
+(271, 'logged out', 1, '2024-03-03 15:32:40'),
+(272, 'logged in', 4, '2024-03-03 15:32:47'),
+(273, 'logged in', 4, '2024-03-03 15:42:44'),
+(274, 'logged in', 1, '2024-03-03 15:57:54'),
+(275, 'logged in', 1, '2024-03-03 19:15:59'),
+(276, 'logged out', 1, '2024-03-03 19:16:29'),
+(277, 'logged in', 4, '2024-03-03 19:16:56'),
+(278, 'logged out', 4, '2024-03-03 19:17:53'),
+(279, 'logged in', 1, '2024-03-03 19:18:00'),
+(280, 'logged out', 1, '2024-03-03 19:18:59'),
+(281, 'logged in', 3, '2024-03-03 19:19:05'),
+(282, 'logged in', 1, '2024-03-03 19:23:27'),
+(283, 'logged in', 1, '2024-03-03 20:20:37'),
+(284, 'printed Kyaw Win permanent record', 1, '2024-03-03 20:24:25'),
+(285, 'logged out', 1, '2024-03-03 20:26:19'),
+(286, 'logged in', 4, '2024-03-03 20:26:31'),
+(287, 'logged out', 4, '2024-03-03 20:27:24'),
+(288, 'logged in', 1, '2024-03-03 20:27:31'),
+(289, 'logged in', 1, '2024-03-04 20:34:26'),
+(290, 'logged in', 1, '2024-03-05 14:44:29'),
+(291, 'logged out', 1, '2024-03-05 15:01:17'),
+(292, 'logged in', 1, '2024-03-05 15:05:48'),
+(293, 'printed Kyaw Win permanent record', 1, '2024-03-05 15:14:10'),
+(294, 'logged in', 1, '2024-03-05 15:51:20'),
+(295, 'printed Kyaw Win permanent record', 1, '2024-03-05 15:54:14'),
+(296, 'logged in', 1, '2024-03-06 19:17:22'),
+(297, 'logged in', 1, '2024-03-08 10:02:53'),
+(298, 'logged out', 1, '2024-03-08 19:02:07'),
+(299, 'logged in', 4, '2024-03-08 19:02:16'),
+(300, 'logged out', 4, '2024-03-08 19:02:50'),
+(301, 'logged in', 1, '2024-03-08 19:02:59'),
+(302, 'logged in', 1, '2024-03-09 09:56:09'),
+(303, 'logged in', 1, '2024-03-09 10:54:27');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `program`
+--
+
+CREATE TABLE `program` (
+  `PROGRAM_ID` int(20) NOT NULL,
+  `PROGRAM` varchar(10) NOT NULL,
+  `DESCRIPTION` varchar(50) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `program`
+--
+
+INSERT INTO `program` (`PROGRAM_ID`, `PROGRAM`, `DESCRIPTION`) VALUES
+(1, '3CT(2 sem)', 'Third Year Second Semster (CT)'),
+(2, '4CS(1 sem)', 'Fourth Year First Semster (CS)'),
+(3, '2CS(1 sem)', 'Second Year First Semster (CS)'),
+(4, '3CS(1 sem)', 'Third Year First Semster (CS)'),
+(5, '2CT(1 sem)', 'Second Year First Semster (CT) '),
+(6, '1CST(1sem)', 'First Year First Semster (CST)'),
+(7, '4CT(1 sem)', 'Fourth Year First Semster (CT)'),
+(8, '5CS(1 sem)', 'Fifth Year First Semster (CS)'),
+(9, '5CT(1 sem)', 'Fifth Year First Semster (CT)'),
+(10, '2CS(2 sem)', 'Second Year Second Semster (CS)'),
+(11, '2CT(2 sem)', 'Second Year Second Semster (CT)'),
+(12, '1CST(2sem)', 'First Year Second Semster (CST)'),
+(13, '3CS(2 sem)', 'Third Year Second Semster (CS)'),
+(14, '3CT(1 sem)', 'Third Year First Semster (CT)'),
+(15, '4CS(2 sem)', 'Fourth Year Second Semster (CS)'),
+(16, '4CT(2 sem)', 'Fourth Year Second Semster (CT)'),
+(17, '5CS(2 sem)', 'Fifth Year Second Semster (CS)'),
+(18, '5CT(2 sem)', 'Fifth Year Second Semster (CT)');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `promotion_candidates`
+--
+
+CREATE TABLE `promotion_candidates` (
+  `id` int(10) NOT NULL,
+  `STUDENT_ID` int(10) NOT NULL,
+  `SY` varchar(10) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `promotion_candidates`
+--
+
+INSERT INTO `promotion_candidates` (`id`, `STUDENT_ID`, `SY`) VALUES
+(2, 4, '2019-2020'),
+(3, 6, '2020-2021'),
+(6, 1, '2019-2020'),
+(7, 2, '2019-2020'),
+(8, 3, '2019-2020'),
+(9, 7, '2019-2020'),
+(10, 12, '2018-2019');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `school_year`
+--
+
+CREATE TABLE `school_year` (
+  `SY_ID` int(10) NOT NULL,
+  `school_year` varchar(10) NOT NULL,
+  `status` varchar(10) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `school_year`
+--
+
+INSERT INTO `school_year` (`SY_ID`, `school_year`, `status`) VALUES
+(1, '2016-2017', 'No'),
+(2, '2020-2021', 'No'),
+(3, '2018-2019', 'Yes'),
+(4, '2019-2020', 'No'),
+(5, '2017-2018', 'No'),
+(6, '2021-2022', 'No');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `students`
+--
+
+CREATE TABLE `students` (
+  `STUDENT_ID` int(50) NOT NULL,
+  `LRN_NO` int(12) NOT NULL,
+  `FIRSTNAME` varchar(30) NOT NULL,
+  `MIDDLENAME` varchar(30) NOT NULL,
+  `LASTNAME` varchar(30) NOT NULL,
+  `GENDER` varchar(10) NOT NULL,
+  `DATE_OF_BIRTH` date NOT NULL,
+  `STREET` varchar(30) NOT NULL,
+  `PROVINCE` varchar(30) NOT NULL,
+  `TOWN` varchar(30) NOT NULL,
+  `BRGY` varchar(30) NOT NULL,
+  `PARENT_GUARDIAN` varchar(50) NOT NULL,
+  `P_ADDRESS` varchar(60) NOT NULL,
+  `INT_COURSE_COMP` varchar(50) NOT NULL,
+  `SCHOOL_YEAR` varchar(10) NOT NULL,
+  `GEN_AVE` int(6) NOT NULL,
+  `TOTAL_NO_OF_YEAR` int(5) NOT NULL,
+  `PROGRAM` varchar(20) NOT NULL,
+  `BIRTH_PLACE` varchar(50) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `student_info`
+--
+
+CREATE TABLE `student_info` (
+  `STUDENT_ID` int(50) NOT NULL,
+  `LRN_NO` varchar(15) NOT NULL,
+  `FIRSTNAME` varchar(30) NOT NULL,
+  `MIDDLENAME` varchar(30) NOT NULL,
+  `LASTNAME` varchar(30) NOT NULL,
+  `GENDER` varchar(10) NOT NULL,
+  `DATE_OF_BIRTH` date NOT NULL,
+  `ADDRESS` varchar(20) NOT NULL,
+  `BIRTH_PLACE` varchar(50) NOT NULL,
+  `PARENT_GUARDIAN` varchar(50) NOT NULL,
+  `P_ADDRESS` varchar(60) NOT NULL,
+  `INT_COURSE_COMP` varchar(50) NOT NULL,
+  `SCHOOL_YEAR` varchar(10) NOT NULL,
+  `GEN_AVE` varchar(6) NOT NULL,
+  `TOTAL_NO_OF_YEARS` varchar(5) NOT NULL,
+  `PROGRAM` varchar(10) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `student_info`
+--
+
+INSERT INTO `student_info` (`STUDENT_ID`, `LRN_NO`, `FIRSTNAME`, `MIDDLENAME`, `LASTNAME`, `GENDER`, `DATE_OF_BIRTH`, `ADDRESS`, `BIRTH_PLACE`, `PARENT_GUARDIAN`, `P_ADDRESS`, `INT_COURSE_COMP`, `SCHOOL_YEAR`, `GEN_AVE`, `TOTAL_NO_OF_YEARS`, `PROGRAM`) VALUES
+(1, 'UCSTGI1234', 'Angel Jude', 'Reyes', '', 'MALE', '1996-02-11', 'Himamaylan City', 'Brgy. Tooy Himamaylan City', 'Michael Suarez', 'Himamaylan City', 'San Ramon Catholic School', '2019-2020', '21', '2', '11'),
+(2, '00002', 'Kyaw', 'Zarni', 'Win', 'MALE', '2003-08-12', 'Kyaukse', 'Manadalay', 'Naw Myat Myat', 'Kyaukse', 'BESH(1),Kyaukse', '2019-2020', '45', '5', '3'),
+(3, '00003', 'Hein', 'Aung', 'San', 'MALE', '2002-10-16', 'Kalaw', 'Kalaw', 'Daw Nwe', 'Kalaw', 'BESH(1),Kalaw', '2018-2019', '21', '2', '4'),
+(4, '00004', 'Aung ', 'Thu', 'Zaw', 'MALE', '2001-06-21', 'Taunggyi', 'Taunggyi', 'U Than Pu', 'Taunggyi', 'BESH(4),Taunggyi', '2020-2021', '24', '5', '3'),
+(6, '00005', 'Nang', 'Mon', 'Htey', 'FEMALE', '2002-08-08', 'Taunggyi', 'Taunggyi', 'U Myo Min', 'Taunggyi', 'BESH(1),Taunggyi', '2018-2019', '22', '5', '3'),
+(7, '00006', 'Nang', 'Aye Myo Myo Myat', 'Han', 'FEMALE', '2002-06-06', 'Kalaw', 'Hopong', 'Daw Nang', 'Ho Pong', 'BESH(1),Taunggyi', '2018-2019', '22', '5', '4'),
+(8, '00007', 'Hein', 'Htet', 'Naing', 'MALE', '2002-08-09', 'ShweNaung', 'ShweNaung', 'Daw Mya Yin', 'ShweNaung', 'BESH(1),ShweNaung', '2018-2019', '22', '5', '2'),
+(9, '00008', 'Thu ', 'Rein', 'Hein', 'MALE', '2002-06-23', 'NayPyiTaw', 'NayPyiTaw', 'Daw Thin Nu', 'NayPyiTaw', 'BESH(6),NayPyiTaw', '2018-2019', '22', '5', '2'),
+(10, '00009', 'Hein', 'Mg Mg', 'Hein', 'MALE', '2003-09-09', 'Kalaw', 'Taunggyi', 'Daw Nwe Dazin', 'Kalaw', 'BESH(1),Taunggyi', '2019-2020', '20', '2', '3'),
+(11, '00010', 'Ei', 'Phue', 'Yamone', 'FEMALE', '2003-08-08', 'Kalaw', 'Kalaw', 'Naw Myat Myat', 'Kalaw', 'BESH(1),Taunggyi', '2019-2020', '21', '2', '3'),
+(12, '00011', 'Khun', 'Aung', 'Ko', 'MALE', '2004-12-15', 'Taunggyi', 'Taunggyi', 'Daw Aye Aye', 'Taunggyi', 'BESH(2),Taunggyi', '2020-2021', '20', '2', '14');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `student_int_info`
+--
+
+CREATE TABLE `student_int_info` (
+  `ID` int(30) NOT NULL,
+  `STUDENT_ID` varchar(30) NOT NULL,
+  `INT_COURSE_COMP` varchar(50) NOT NULL,
+  `SCHOOL_YEAR_START` year(4) NOT NULL,
+  `SCHOOL_YEAR_ENDS` year(4) NOT NULL,
+  `GEN_AVE` int(5) NOT NULL,
+  `TOTAL_NO_YEARS` int(10) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `student_year_info`
+--
+
+CREATE TABLE `student_year_info` (
+  `SYI_ID` int(11) NOT NULL,
+  `STUDENT_ID` int(30) NOT NULL,
+  `SCHOOL` varchar(100) NOT NULL,
+  `YEAR` varchar(15) NOT NULL,
+  `SECTION` varchar(10) NOT NULL,
+  `TOTAL_NO_OF_YEAR` int(5) NOT NULL,
+  `SCHOOL_YEAR` varchar(10) NOT NULL,
+  `ADVANCE_UNIT` varchar(10) NOT NULL,
+  `LACK_UNIT` varchar(10) NOT NULL,
+  `ADVISER` varchar(40) NOT NULL,
+  `GEN_AVE` varchar(10) NOT NULL,
+  `RANK` varchar(10) NOT NULL,
+  `TO_BE_CLASSIFIED` varchar(10) NOT NULL,
+  `TDAYS_OF_CLASSES` int(5) NOT NULL,
+  `TDAYS_PRESENT` int(5) NOT NULL,
+  `ACTION` varchar(40) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `student_year_info`
+--
+
+INSERT INTO `student_year_info` (`SYI_ID`, `STUDENT_ID`, `SCHOOL`, `YEAR`, `SECTION`, `TOTAL_NO_OF_YEAR`, `SCHOOL_YEAR`, `ADVANCE_UNIT`, `LACK_UNIT`, `ADVISER`, `GEN_AVE`, `RANK`, `TO_BE_CLASSIFIED`, `TDAYS_OF_CLASSES`, `TDAYS_PRESENT`, `ACTION`) VALUES
+(3, 2, 'School', '1', '1', 7, '2019-2020', '', '', '', '90.1666666', '', '', 0, 0, 'Promoted');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `subjects`
+--
+
+CREATE TABLE `subjects` (
+  `SUBJECT_ID` int(11) NOT NULL,
+  `SUBJECT` varchar(50) NOT NULL,
+  `FOR` varchar(100) NOT NULL,
+  `DESCRIPTION` varchar(100) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `subjects`
+--
+
+INSERT INTO `subjects` (`SUBJECT_ID`, `SUBJECT`, `FOR`, `DESCRIPTION`) VALUES
+(1, 'CST-3131', '3CS(1 sem)', 'Computer Architecture & Organization I'),
+(2, 'CST-3142', '3CS(1 sem)', 'Differential Equation and Numerical Analysis'),
+(3, 'CST-3113', '3CS(1 sem)', 'Artificial Intelligence'),
+(4, 'CS-3124', '3CS(1 sem)', 'Software Analysis and Design'),
+(5, 'CST-3113', '3CT(1 sem)', 'Artificial Intelligence'),
+(6, 'CST-3131', '3CT(1 sem)', 'Computer Architecture & Organization I'),
+(7, 'CS-3125', '3CS(1 sem)', 'Database System Structure'),
+(8, 'CS-3156', '3CS(1 sem)', 'Web Development PHP'),
+(9, 'CST-3157', '3CS(1 sem)', 'Financial Management & Accounting'),
+(10, 'CST-3157', '3CT(1 sem)', 'Financial Management & Accounting'),
+(11, 'CST-2211', '2CS(2 sem)', 'Advanced Datastructure'),
+(12, 'CST-2211', '2CT(2 sem)', 'Advanced Datastructure'),
+(13, 'CST-2242', '2CS(2 sem)', 'Linear Algebra'),
+(14, 'CST-2242', '2CT(2 sem)', 'Linear Algebra'),
+(15, 'CST-2223', '2CS(2 sem)', 'Software Engineering'),
+(16, 'CST-2223', '2CT(2 sem)', 'Software Engineering'),
+(17, 'CT-2234', '2CT(2 sem)', 'Circuits & Electronics'),
+(18, 'CT-2235', '2CT(2 sem)', 'Arduino Fundamentals'),
+(19, 'CT-2234', '2CT(2 sem)', 'Circuits and Electronics'),
+(20, 'CS-2254', '2CS(2 sem)', 'Web Technology(JS)'),
+(21, 'CS-2205', '2CS(2 sem)', 'Adnanced Java Programming'),
+(22, 'CT-3134', '3CT(1 sem)', 'Electronic Devices'),
+(23, 'CT-3135', '3CT(1 sem)', 'Control Systems'),
+(24, 'CT-3136', '3CT(1 sem)', 'Linux Fundamentals and Administration'),
+(25, 'CST-3131', '3CS(1 sem)', 'Computer Architecture and Organization'),
+(26, 'CST-3131', '3CT(1 sem)', 'Computer Architecture and Organization'),
+(27, 'CST-3157', '3CS(1 sem)', 'Skills and Knowledge(III) Financial Management and Accounting'),
+(28, 'CST-3157', '3CT(1 sem)', 'Skills and Knowledge(III) Financial Management and Accounting'),
+(29, 'CST-3142', '3CT(1 sem)', 'Differential Equation and Numerical Analysis'),
+(30, 'E-2101', '2CS(1 sem)', 'English'),
+(31, 'E-2101', '2CT(1 sem)', 'English'),
+(32, 'CST-2111', '2CS(1 sem)', 'Programming Language(Java)'),
+(33, 'CST-2111', '2CT(1 sem)', 'Programming Language(Java)'),
+(34, 'CST-2142', '2CS(1 sem)', 'Calculus II'),
+(35, 'CST-2142', '2CT(1 sem)', 'Calculus II'),
+(36, 'CST-2133', '2CS(1 sem)', 'Digital Logic Fundamental'),
+(37, 'CST-2133', '2CT(1 sem)', 'Digital Logic Fundamental'),
+(38, 'CST-2124', '2CS(1 sem)', 'Database Management System'),
+(39, 'CST-2124', '2CT(1 sem)', 'Database Management System'),
+(40, 'CST-2155', '2CS(1 sem)', 'Skill and Knowledge IWeb Platform-Based Development (HTML 5 and CSS)'),
+(41, 'CST-2155', '2CT(1 sem)', 'Skill and Knowledge I Web Platform-Based Development (HTML 5 and CSS)');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `total_grades_subjects`
+--
+
+CREATE TABLE `total_grades_subjects` (
+  `TGS_ID` int(30) NOT NULL,
+  `STUDENT_ID` int(30) NOT NULL,
+  `SYI_ID` int(30) NOT NULL,
+  `SUBJECT` int(20) NOT NULL,
+  `1ST_GRADING` varchar(10) NOT NULL,
+  `2ND_GRADING` varchar(10) NOT NULL,
+  `3RD_GRADING` varchar(10) NOT NULL,
+  `4TH_GRADING` varchar(10) NOT NULL,
+  `UNITS` varchar(10) NOT NULL,
+  `FINAL_GRADES` varchar(10) NOT NULL,
+  `PASSED_FAILED` varchar(10) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `total_grades_subjects`
+--
+
+INSERT INTO `total_grades_subjects` (`TGS_ID`, `STUDENT_ID`, `SYI_ID`, `SUBJECT`, `1ST_GRADING`, `2ND_GRADING`, `3RD_GRADING`, `4TH_GRADING`, `UNITS`, `FINAL_GRADES`, `PASSED_FAILED`) VALUES
+(5, 2, 3, 2, '90', '95', '96', '97', '', '94.50', 'PASSED'),
+(6, 2, 3, 1, '85', '86', '87', '88', '', '86.50', 'PASSED'),
+(7, 2, 3, 3, '88', '88', '90', '92', '', '89.50', 'PASSED');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `user`
+--
+
+CREATE TABLE `user` (
+  `USER_ID` int(11) NOT NULL,
+  `LASTNAME` varchar(30) NOT NULL,
+  `FIRSTNAME` varchar(30) NOT NULL,
+  `USER` varchar(10) NOT NULL,
+  `PASSWORD` text NOT NULL,
+  `USER_TYPE` varchar(15) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `user`
+--
+
+INSERT INTO `user` (`USER_ID`, `LASTNAME`, `FIRSTNAME`, `USER`, `PASSWORD`, `USER_TYPE`) VALUES
+(1, 'admin', 'admin', 'admin', '0192023a7bbd73250516f069df18b500', 'ADMINISTRATOR'),
+(2, 'Han', 'Hey', 'ayehan', '585c99f97ffdb66547f345a9855d5c31', 'STAFF'),
+(3, 'HAS', 'Hein Aung San', 'aung', '5a7e4b0a1635108238fc9a2fd6766f04', 'STAFF'),
+(4, 'staff', 'staff', 'staff', 'de9bf5643eabf80f4a56fda3bbb84483', 'STAFF'),
+(5, 'Han', 'Kyaw', 'kyawhan', '6a840f45048ec2aa9e4d8368f04340e3', 'STAFF');
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indexes for table `advisers`
+--
+ALTER TABLE `advisers`
+  ADD PRIMARY KEY (`adviser_id`);
+
+--
+-- Indexes for table `attendance`
+--
+ALTER TABLE `attendance`
+  ADD PRIMARY KEY (`ATT_ID`);
+
+--
+-- Indexes for table `data_b`
+--
+ALTER TABLE `data_b`
+  ADD PRIMARY KEY (`db_id`);
+
+--
+-- Indexes for table `data_base`
+--
+ALTER TABLE `data_base`
+  ADD PRIMARY KEY (`db_id`);
+
+--
+-- Indexes for table `grade`
+--
+ALTER TABLE `grade`
+  ADD PRIMARY KEY (`grade_id`);
+
+--
+-- Indexes for table `grades_per_subject`
+--
+ALTER TABLE `grades_per_subject`
+  ADD PRIMARY KEY (`ID`);
+
+--
+-- Indexes for table `history_log`
+--
+ALTER TABLE `history_log`
+  ADD PRIMARY KEY (`log_id`);
+
+--
+-- Indexes for table `program`
+--
+ALTER TABLE `program`
+  ADD PRIMARY KEY (`PROGRAM_ID`);
+
+--
+-- Indexes for table `promotion_candidates`
+--
+ALTER TABLE `promotion_candidates`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `school_year`
+--
+ALTER TABLE `school_year`
+  ADD PRIMARY KEY (`SY_ID`);
+
+--
+-- Indexes for table `students`
+--
+ALTER TABLE `students`
+  ADD PRIMARY KEY (`STUDENT_ID`);
+
+--
+-- Indexes for table `student_info`
+--
+ALTER TABLE `student_info`
+  ADD PRIMARY KEY (`STUDENT_ID`);
+
+--
+-- Indexes for table `student_int_info`
+--
+ALTER TABLE `student_int_info`
+  ADD PRIMARY KEY (`ID`);
+
+--
+-- Indexes for table `student_year_info`
+--
+ALTER TABLE `student_year_info`
+  ADD PRIMARY KEY (`SYI_ID`);
+
+--
+-- Indexes for table `subjects`
+--
+ALTER TABLE `subjects`
+  ADD PRIMARY KEY (`SUBJECT_ID`);
+
+--
+-- Indexes for table `total_grades_subjects`
+--
+ALTER TABLE `total_grades_subjects`
+  ADD PRIMARY KEY (`TGS_ID`);
+
+--
+-- Indexes for table `user`
+--
+ALTER TABLE `user`
+  ADD PRIMARY KEY (`USER_ID`);
+
+--
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `advisers`
+--
+ALTER TABLE `advisers`
+  MODIFY `adviser_id` int(10) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `attendance`
+--
+ALTER TABLE `attendance`
+  MODIFY `ATT_ID` int(30) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=37;
+
+--
+-- AUTO_INCREMENT for table `data_b`
+--
+ALTER TABLE `data_b`
+  MODIFY `db_id` int(10) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `data_base`
+--
+ALTER TABLE `data_base`
+  MODIFY `db_id` int(10) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `grade`
+--
+ALTER TABLE `grade`
+  MODIFY `grade_id` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+
+--
+-- AUTO_INCREMENT for table `grades_per_subject`
+--
+ALTER TABLE `grades_per_subject`
+  MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `history_log`
+--
+ALTER TABLE `history_log`
+  MODIFY `log_id` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=304;
+
+--
+-- AUTO_INCREMENT for table `program`
+--
+ALTER TABLE `program`
+  MODIFY `PROGRAM_ID` int(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
+
+--
+-- AUTO_INCREMENT for table `promotion_candidates`
+--
+ALTER TABLE `promotion_candidates`
+  MODIFY `id` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+
+--
+-- AUTO_INCREMENT for table `school_year`
+--
+ALTER TABLE `school_year`
+  MODIFY `SY_ID` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+
+--
+-- AUTO_INCREMENT for table `students`
+--
+ALTER TABLE `students`
+  MODIFY `STUDENT_ID` int(50) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `student_info`
+--
+ALTER TABLE `student_info`
+  MODIFY `STUDENT_ID` int(50) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+
+--
+-- AUTO_INCREMENT for table `student_int_info`
+--
+ALTER TABLE `student_int_info`
+  MODIFY `ID` int(30) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `student_year_info`
+--
+ALTER TABLE `student_year_info`
+  MODIFY `SYI_ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT for table `subjects`
+--
+ALTER TABLE `subjects`
+  MODIFY `SUBJECT_ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=42;
+
+--
+-- AUTO_INCREMENT for table `total_grades_subjects`
+--
+ALTER TABLE `total_grades_subjects`
+  MODIFY `TGS_ID` int(30) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+
+--
+-- AUTO_INCREMENT for table `user`
+--
+ALTER TABLE `user`
+  MODIFY `USER_ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;

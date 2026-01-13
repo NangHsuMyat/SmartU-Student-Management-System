@@ -2,6 +2,9 @@
  <?php
  if($_POST['id'] && $_POST['request'])
  {
+
+
+
   ?>
 
    
@@ -11,157 +14,168 @@
     include 'db.php';
     $req=$_POST['request'];
     $id = $_POST['id'];
-    $sql=  mysqli_query($conn, "SELECT * FROM student_year_info left join grade on student_year_info.YEAR = grade.grade_id left join advisers on student_year_info.ADVISER=advisers.adviser_id where STUDENT_ID = '$id' and YEAR = '$req' ");
-    $NUM= mysqli_num_rows($sql);
-    if($NUM > 0){
-    while($row = mysqli_fetch_assoc($sql)) {
-      $syi= $row['SYI_ID'];
-        $sql1=  mysqli_query($conn, "SELECT * FROM student_info LEFT JOIN program ON student_info.PROGRAM=program.PROGRAM_ID where STUDENT_ID = '$id' ");
-    while($row1 = mysqli_fetch_assoc($sql1)) {
+    $sql = mysqli_query($conn, "SELECT * FROM student_year_info WHERE STUDENT_ID = '$id'");
+    while ($row = mysqli_fetch_assoc($sql)) {
+        // Debugging: Print out grade from student_year_info
+        // echo "Grade: " . $row['Grade'] . "<br>";
+        $syi = $row['SYI_ID'];
+        $sql1 = mysqli_query($conn, "SELECT * FROM student_info WHERE STUDENT_ID = '$id'");
+        while ($row1 = mysqli_fetch_assoc($sql1)) {
+            $program_id = $row1['PROGRAM'];
+            $sql3 = mysqli_query($conn, "SELECT * FROM program WHERE PROGRAM_ID = '$program_id'");
+            $row2 = mysqli_fetch_assoc($sql3);
+            if($row2 = mysqli_fetch_assoc($sql3))
+            while ($row2 = mysqli_fetch_assoc($sql3)) {
+?>
+                <div id="fetch-feild">
+                    <div class="col-md-12">
+                      <label style="font-size:6" for="">University</label>
+                      <input type="text" style="width:300px;text-align:center" value="<?php echo isset($row["SCHOOL"]) ? $row["SCHOOL"] : ''; ?>" disabled>
+
+                      <label style="font-size:6" for="">Semester</label>
+                      <input type="text" style="width:300px;text-align:center" value="<?php echo $row2["PROGRAM"].' '. $row["Grade"] ; ?>" disabled>
+                        <label style="font-size:6" for="">Section</label>
+                        <input type="text" style="width:80px;text-align:center" value="<?php echo $row["SECTION"] ?>" disabled><br>  
+                        <label style="font-size:6" for="">School Year</label>
+                        <input type="text" style="width:150px;text-align:center" value="<?php echo $row["SCHOOL_YEAR"] ?>" disabled>
+                       <label style="font-size:6" for="">Rank:</label>
+                    <input type="text" style="width:80px;text-align:center" value="<?php echo $row['RANK'] ?>" disabled>
+                    <label style="font-size:6" for="">Total Grade Point:</label>
+                    <input type="text" style="width:175px;text-align:center" value="<?php echo $row['Total_Grade_Point'] ?>" disabled>
+                    <label style="font-size:6" for="">Comulative GPA:</label>
+                    <input type="text" style="width:175px;text-align:center" value="<?php echo $row['CGPA'] ?>" disabled>
+                    
+                        <br><br><br>
+                    </div>
+                </div>
 
 
-    ?>
-    <?php
-    include 'addrow_grades.php';
-    ?>
-    <form method="POST" action="uprec.php">
-    <input type="hidden" name="syi" value="<?php echo $row["SYI_ID"] ?>" >
-    <input type="hidden" name="id" value="<?php echo $row1['STUDENT_ID'] ?>" >
-      <label style="font-size:6" for="">School</label>
-        <input type="text" name="school" style="width:450px;text-align:center" value="<?php echo $row["SCHOOL"] ?>" >
+                <div class="col-xs-9" style="width:1000px">
 
-      <label style="font-size:6" for="">Grade</label>
-        <input type="text" style="width:50px;text-align:center" value="<?php echo $row1['PROGRAM']  ?>"  disabled>
-        <select type="text" name="yr" style="width:100px;text-align:center;border:0px solid white;border-bottom:1px solid black" > 
-        <option value="<?php echo $row["grade_id"] ?>"><?php echo $row["grade"] ?></option>
-        </select>     
-
-      <label style="font-size:6" for="">Section</label>
-        <input type="text" name="sec" style="width:100px;text-align:center" value="<?php echo $row["SECTION"] ?>" >  
-        <br>
-
-      <label style="font-size:6" for="">Total number of years in school to date</label>
-        <input type="text" name="tny" style="width:290px;text-align:center" value="<?php echo $row["TOTAL_NO_OF_YEAR"] ?>" >
-
-      <label style="font-size:6" for="">School Year</label>
-        <input type="text" name="sy" style="width:150px;text-align:center" value="<?php echo $row["SCHOOL_YEAR"] ?>" >
-
-
-
-
+<div class="row">
+  <div class="col-xs-4 text-center" style="height:53px;width:150px;border:1px solid black;padding-right:1px">
+  <br>
+    <label for="" style="font-size:6">Subjects</label>
+    <br>
+  </div>
+  <div class="col-xs-4" style="height:53px;border:1px solid black;width:300px">
+  
+    <label for="" style="font-size:6;text-align:center;width:300px;border-bottom:1px solid black">Periodic Rating</label>
+    <br>
+    <label for="" style="font-size:6;width:43px;border-right:1px solid black;text-align:center">Assig</label>
+    <label for="" style="font-size:6;width:52px;border-right:1px solid black;text-align:center">Tuto</label>
+    <label for="" style="font-size:6;width:52px;border-right:1px solid black;text-align:center">Partic</label>
+    <label for="" style="font-size:6;width:52px;border-right:1px solid black;text-align:center">Attent</label>
     
-        <br><br><br>
+    <label for="" style="font-size:6;width:30px;;text-align:center">Exam</label>
+  </div>
+  <div class="col-xs-1 text-center" style="height:53px;border:1px solid black">
+  <br>
+    <label for="" style="font-size:6">Final</label>
+    <br>
+  </div>
+  <div class="col-xs-1 text-center" style="height:53px;border:1px solid black">
+  <br>
+    <label for="" style="font-size:6">Grade</label>
+    <br>
+  </div>
+  <div class="col-xs-1 text-center" style="height:53px;border:1px solid black">
+  <br>
+    <label for="" style="font-size:6">Units</label>
+    <br>
+  </div>
+  <div class="col-xs-1 text-center" style="height:53px;border:1px solid black">
+  
+    <label for="" style="font-size:6">Grade Score</label>
+    
+  </div>
+  <div class="col-xs-1 text-center" style="height:53px;border:1px solid black">
+  
+    <label for="" style="font-size:6">Grade Point</label>
+    
+  </div>
+</div>  
 
-        <div class="col-xs-9" style="width:690px">
+<div class="row" >
+<?php     $sql2=  mysqli_query($conn, "SELECT * FROM total_grades_subjects where SYI_ID = '$syi' order by SUBJECT ");
+while($row2 = mysqli_fetch_assoc($sql2)){
+$subj =  $row2['SUBJECT'];
 
-        <div class="row"  >
-          <div class="col-xs-4 text-center" style="height:53px;border:1px solid black;padding-right:1px">
-          <br>
-            <label for="" style="font-size:6">Subjects</label>
-            <br>
-          </div>
-          <div class="col-xs-4" style="height:53px;border:1px solid black;width:225px">
-          
-            <label for="" style="font-size:6;text-align:center;width:200px;border-bottom:1px solid black">Periodic Rating</label>
-            <br>
-            <label for="" style="font-size:6;width:43px;border-right:1px solid black;text-align:center">1</label>
-            <label for="" style="font-size:6;width:52px;border-right:1px solid black;text-align:center">2</label>
-            <label for="" style="font-size:6;width:52px;border-right:1px solid black;text-align:center">3</label>
-            <label for="" style="font-size:6;width:30px;;text-align:center">4</label>
-          </div>
-          <div class="col-xs-1 text-center" style="height:53px;border:1px solid black">
-          <br>
-            <label for="" style="font-size:6">Final</label>
-            <br>
-          </div>
-          <div class="col-xs-1 text-center" style="height:53px;border:1px solid black">
-          <br>
-            <label for="" style="font-size:6">Units</label>
-            <br>
-          </div>
-          <div class="col-xs-1 text-center" style="height:53px;border:1px solid black;padding-left:1px;width:100px">
-          
-            <label for="" style="font-size:15px">Passed or Failed</label>
-            <br>
-          </div>
-
-            
-
-        </div>  
-         
-
-      
-        <div class="row" id="t_row" >
-   <?php     $sql2=  mysqli_query($conn, "SELECT * FROM total_grades_subjects where SYI_ID = '$syi' order by SUBJECT ");
-    while($row2 = mysqli_fetch_assoc($sql2)){
-      $subj =  $row2['SUBJECT'];
-
-         $sql3=  mysqli_query($conn, "SELECT * FROM subjects where SUBJECT_ID = '$subj' ");
-    while($row3 = mysqli_fetch_assoc($sql3)){
+ $sql3=  mysqli_query($conn, "SELECT * FROM subjects where SUBJECT_ID = '$subj' ");
+while($row3 = mysqli_fetch_assoc($sql3)){
 
 
-      ?>
-          <div class="col-xs-4" style="border:1px solid black;height:25px">
-          <input type="hidden" name="tg_id[]" value="<?php echo $row2['TGS_ID'] ?>" >
+?>
+  <div class="col-xs-4" style="border:1px solid black;width:150px;height:20px">
+   <?php
+   if($row3['SUBJECT'] == "     *Music"){
+    echo "&nbsp&nbsp&nbsp&nbsp&nbsp".$row3['SUBJECT'];}
+    elseif($row3['SUBJECT'] == "     *Arts"){
+      echo "&nbsp&nbsp&nbsp&nbsp&nbsp".$row3['SUBJECT'];
+    }
+    elseif($row3['SUBJECT'] == "     *Physical Education"){
+      echo "&nbsp&nbsp&nbsp&nbsp&nbsp".$row3['SUBJECT'];
+    }
+    elseif($row3['SUBJECT'] == "     *Health"){
+      echo "&nbsp&nbsp&nbsp&nbsp&nbsp".$row3['SUBJECT'];
+    }
+    else{
+      echo $row3['SUBJECT'];
 
-           
-            <select name="subj[]">
-            <option value="<?php echo $subj ?>"> <?php echo $row3['SUBJECT'] ?> </option>
-            <?php
-           $sql4 = mysqli_query($conn, "SELECT * from SUBJECTS where SUBJECT_ID !='".$row2['SUBJECT']."' AND (`FOR`='All' or `FOR`='".$_GET['prog']."') ORDER BY SUBJECT_ID");
-           while($row4 = mysqli_fetch_assoc($sql4)){
-            ?>
-            <option value="<?php echo $row4['SUBJECT_ID']?>"> <?php echo $row4['SUBJECT'] ?></option>
-            <?php
-          }
-          ?>
-              
-            </select>
-
-          </div>
-          
-          <div class="col-xs-4" style="border:1px solid black;width:59px;height:25px;font-size:12px;    padding-left: 5px;">
-          <input type="text" style="border-bottom:0px" name="1st[]" value="<?php echo $row2['1ST_GRADING'] ?>"  onkeyup="calculateSum2(<?php echo $row2['TGS_ID'] ?>)" onkeydown="calculateSum2(<?php echo $row2['TGS_ID'] ?>)" class="grade<?php echo $row2['TGS_ID'] ?>">
-           
-        </div> 
-        <div class="col-xs-4" style="border:1px solid black;width:56px;height:25px;font-size:12px;    padding-left: 5px;">
-         <input type="text" style="border-bottom:0px" name="2nd[]" value="<?php echo $row2['2ND_GRADING'] ?>"  onkeyup="calculateSum2(<?php echo $row2['TGS_ID'] ?>)" onkeydown="calculateSum2(<?php echo $row2['TGS_ID'] ?>)" class="grade<?php echo $row2['TGS_ID'] ?>">       
-          </div> 
-        <div class="col-xs-4" style="border:1px solid black;width:56px;height:25px;font-size:12px;    padding-left: 5px;">
-        <input type="text" style="border-bottom:0px" name="3rd[]" value="<?php echo $row2['3RD_GRADING'] ?>"  onkeyup="calculateSum2(<?php echo $row2['TGS_ID'] ?>)" onkeydown="calculateSum2(<?php echo $row2['TGS_ID']?>)" class="grade<?php echo $row2['TGS_ID'] ?>">
-         
-        </div> 
-        <div class="col-xs-4" style="border:1px solid black;width:54px;height:25px;font-size:12px;    padding-left: 5px;" >
-        <input type="text" style="border-bottom:0px" name="4th[]" value="<?php echo $row2['4TH_GRADING'] ?>"  onkeyup="calculateSum2(<?php echo $row2['TGS_ID'] ?>)" onkeydown="calculateSum2(<?php echo $row2['TGS_ID'] ?>)" class="grade<?php echo $row2['TGS_ID'] ?>">
-        </div>    
-        <div class="col-xs-1 text-center" style="font-size:12px;border:1px solid black;height:25px;padding-left:1px">
-        <input type="text" style="border-bottom:0px" name="final[]" value="<?php echo $row2['FINAL_GRADES'] ?>" id="fin<?php echo $row2['TGS_ID'] ?>" readonly>
-        </div>
-        <div class="col-xs-1 text-center" style="border:1px solid black;height:25px">
-       <input style="border-bottom:0px" type="text" name="units[]" value="<?php echo $row2['UNITS'] ?>">
-        </div>
-        <div class="col-xs-1 text-center" style="border:1px solid black;height:25px;    padding-left: 2px;text-align:center;font-size:12px;width:100px">
-      <input style="border-bottom:0px" type="text" name="action[]" value="<?php echo $row2['PASSED_FAILED'] ?>" id="action<?php echo $row2['TGS_ID'] ?>">
-          
-        </div>
-
-        <?php
-      }
     }
     
-         ?>
+    ?>
+  </div>
+  
 
-    <br>
-    <div id="t_rows">
+  <div class="col-xs-4" style="border:1px solid black;width:59px;height:20px;font-size:12px;    padding-left: 5px;">
+   <?php echo $row2['Assignment'] ?>
+</div> 
+<div class="col-xs-4" style="border:1px solid black;width:56px;height:20px;font-size:12px;    padding-left: 5px;">
+ <?php echo $row2['Tutorial'] ?>
+</div> 
+<div class="col-xs-4" style="border:1px solid black;width:56px;height:20px;font-size:12px;    padding-left: 5px;">
+ <?php echo $row2['Practical'] ?>
+</div> 
+<div class="col-xs-4" style="border:1px solid black;width:60px;height:20px;font-size:12px;    padding-left: 5px;">
+ <?php echo $row2['Attendance'] ?>
+</div>   
+<div class="col-xs-4" style="border:1px solid black;width:69px;height:20px;font-size:12px;    padding-left: 5px;">
+ <?php echo $row2['Exam'] ?>
+</div>    
+<div class="col-xs-1 text-center" style="font-size:12px;border:1px solid black;height:20px;padding-left:1px">
+   <?php echo $row2['FINAL_GRADES'] ?>
+</div>
+<div class="col-xs-1 text-center" style="border:1px solid black;height:20px">
+  <?php echo $row2['Grade'] ?>
+</div>
+<div class="col-xs-1 text-center" style="border:1px solid black;height:20px">
+<?php echo isset($row2['Units']) ? $row2['Units'] : '3'; ?>
+</div>
+<div class="col-xs-1 text-center" style="border:1px solid black;height:20px">
+<?php echo isset($row2['Grade Score']) ? $row2['Grade Score'] : ''; ?>
+</div>
+<div class="col-xs-1 text-center" style="border:1px solid black;height:20px">
+<?php echo isset($row2['Grade_Point']) ? $row2['Grade_Point'] : ''; ?>
+</div>
+
+<!-- <div class="col-xs-1 text-center" style="border:1px solid black;height:20px; padding-left: 2px;text-align:center;font-size:12px;width:100px">
+<?php echo isset($row2['PASSED_FAILED']) ? $row2['PASSED_FAILED'] : ''; ?>
+</div> -->
+<br><br><br><br>
+
+<?php
+}
+}
+
+ ?>
 
 
-   </div>
-    </div>
-    </div> 
-
+</div>
+</div>
    
        
-    <div class="col-xs-3">  
+    <!-- <div class="col-xs-3">  
     <br><br>
   <div class="row">
      <label style="font-size:10px" for="">Has advance unit in</label>
@@ -192,15 +206,15 @@
          <option>Conditional(Promoted)</option>
          <option>Retained</option>
          </select>
-        
+         -->
 
-        <a id="new_add" class="btn btn-info"><i class="fa fa-plus"></i>Add row</a>
+        <!-- <a id="new_add" class="btn btn-info"><i class="fa fa-plus"></i>Add row</a>
    </div>
-    </div>
+    </div> -->
 
 
     <div class="col-xs-12">
-      <table class="table" style="width:940px" >
+      <!-- <table class="table" style="width:940px" >
        
           <tr>
             <th style="font-size:10px;text-align:center;width:130px">Months</td>
@@ -257,14 +271,14 @@
             </td>
           </tr>
         
-      </table>
+      </table> -->
 
-      <button type="submit" class="btn btn-success">Update</button>
-    </form>
+      <!-- <button type="submit" class="btn btn-success">Update</button>
+            </div>
     </div>
        </div>
     </div>
- </div>
+ </div> -->
     </div>
 
     <br>
@@ -277,20 +291,19 @@
 
   }  
 }
-}
+}}
 else{
   echo "<br><br><br>";
   echo "<h3>This student does not have record in selected grade.</h3>";
 }
 mysqli_close($conn);
-}
+
 
      ?> 
      <script>
       $(document).ready(function() {
-    //this calculates values automatically 
+    
     calculateSum();
-     calculateSum2();
      calculateAVE();
      acts();
 
@@ -320,7 +333,7 @@ function calculateSum() {
         }
     });
  
-  $("input#tdc").val(sum.toFixed(0));
+  $("input#tdc").val(sum.toFixed(2));
 }
 
 function calculateSum2($i) {
@@ -330,43 +343,282 @@ function calculateSum2($i) {
     $(".grade"+ i).each(function() {
         //add only if the value is number
         if (!isNaN(this.value) && this.value.length != 0) {
-            sum += parseFloat(this.value)/ "4";
-            ;
+            sum += parseFloat(this.value);
+            $(this).css("background-color", "white");
         }
         else if (this.value.length != 0){
-            $(this).css("background-color", "red");
+            $(this).css("background-color", "rgba(255, 0, 0, 0.49)");
         }
-    });
- if(sum < 75){
-  $("input#action"+ i).val("FAILED");
- }else{
-  $("input#action"+ i).val("PASSED");
+        if(this.value >60){
+          $(this).css("background-color", "rgba(255, 0, 0, 0.49)");
+        }else{
+            $(this).css("background-color", "white");
+          
+        }
+        if(sum >= 90 && sum<=100){
+  $("input#action"+ i).val("A+");
+  $("input#6th"+ i).val("4");
+  $("input#8th"+ i).val("12");
+ }
+ else if(sum >= 80 && sum<=89){
+  $("input#action"+ i).val("A");
+  $("input#6th"+ i).val("4");
+  $("input#8th"+ i).val("12");
+ }
+ else if(sum>=75 && sum<=79){
+  $("input#action"+ i).val("A-");
+  $("input#6th"+ i).val("4");
+  $("input#8th"+ i).val("10");
+ }
+ else if(sum>=70&&sum<=74){
+  $("input#action"+ i).val("B+");
+  $("input#6th"+ i).val("4");
+  $("input#8th"+ i).val("9");
+ }
+ else if(sum>=65&&sum<=69){
+  $("input#action"+ i).val("B");
+  $("input#6th"+ i).val("4");
+  $("input#8th"+ i).val("8");
+ }
+ else if(sum>=60&&sum<=64){
+  $("input#action"+ i).val("B-");
+  $("input#6th"+ i).val("4");
+  $("input#8th"+ i).val("7");
+ }
+ else if(sum>=55&&sum<=59){
+  $("input#action"+ i).val("C+");
+  $("input#6th"+ i).val("4");
+  $("input#8th"+ i).val("6");
+ }
+ else if(sum>=50&&sum<=54){
+  $("input#action"+ i).val("C");
+  $("input#6th"+ i).val("4");
+  $("input#8th"+ i).val("5");
+ }
+ else if(sum>=40&&sum<=49){
+  $("input#action"+ i).val("D");
+  $("input#6th"+ i).val("4");
+  $("input#8th"+ i).val("4");
+ }
+ else if(sum>=0&&sum<=39){
+  $("input#action"+ i).val("F");
+  $("input#6th"+ i).val("4");
+  $("input#8th"+ i).val("3");
+ }
+ else if(sum >101){
+  $("input#action"+ i).val("Error");
+  $("input#6th"+ i).val("Error");
+  $("input#8th"+ i).val("Error");
+ }
+ else{
+  $("input#action"+ i).val("Error");
+  $("input#6th"+ i).val("Error");
+  $("input#8th"+ i).val("Error");
 
  }
-  $("input#fin"+i).val(sum);
+    });
+ 
+  $("input#fin"+i).val(sum.toFixed(2));
 }
-function ave2($i) {
+
+
+
+function calculateSum3($i) {
     var sum = 0,
     i = $i;
     //iterate through each textboxes and add the values
-    $(".grad"+ i).each(function() {
+    $(".grade"+ i).each(function() {
         //add only if the value is number
         if (!isNaN(this.value) && this.value.length != 0) {
-            sum += parseFloat(this.value)/ "4";
-            ;
+            sum += parseFloat(this.value);
+            $(this).css("background-color", "white");
         }
         else if (this.value.length != 0){
-            $(this).css("background-color", "red");
+            $(this).css("background-color", "rgba(255, 0, 0, 0.49)");
         }
+        if(this.value > 10){
+          $(this).css("background-color", "rgba(255, 0, 0, 0.49)");
+        }else{
+            $(this).css("background-color", "white");
+          
+        }
+        
     });
- if(sum < 75){
-  $("input#act"+ i).val("FAILED");
- }else{
-  $("input#act"+ i).val("PASSED");
+    if(sum >= 90 && sum<=100){
+  $("input#action"+ i).val("A+");
+  $("input#6th"+ i).val("4");
+  $("input#8th"+ i).val("12");
+ }
+ else if(sum >= 80 && sum<=89){
+  $("input#action"+ i).val("A");
+  $("input#6th"+ i).val("4");
+  $("input#8th"+ i).val("12");
+ }
+ else if(sum>=75 && sum<=79){
+  $("input#action"+ i).val("A-");
+  $("input#6th"+ i).val("4");
+  $("input#8th"+ i).val("10");
+ }
+ else if(sum>=70&&sum<=74){
+  $("input#action"+ i).val("B+");
+  $("input#6th"+ i).val("4");
+  $("input#8th"+ i).val("9");
+ }
+ else if(sum>=65&&sum<=69){
+  $("input#action"+ i).val("B");
+  $("input#6th"+ i).val("4");
+  $("input#8th"+ i).val("8");
+ }
+ else if(sum>=60&&sum<=64){
+  $("input#action"+ i).val("B-");
+  $("input#6th"+ i).val("4");
+  $("input#8th"+ i).val("7");
+ }
+ else if(sum>=55&&sum<=59){
+  $("input#action"+ i).val("C+");
+  $("input#6th"+ i).val("4");
+  $("input#8th"+ i).val("6");
+ }
+ else if(sum>=50&&sum<=54){
+  $("input#action"+ i).val("C");
+  $("input#6th"+ i).val("4");
+  $("input#8th"+ i).val("5");
+ }
+ else if(sum>=40&&sum<=49){
+  $("input#action"+ i).val("D");
+  $("input#6th"+ i).val("4");
+  $("input#8th"+ i).val("4");
+ }
+ else if(sum>=0&&sum<=39){
+  $("input#action"+ i).val("F");
+  $("input#6th"+ i).val("4");
+  $("input#8th"+ i).val("3");
+ }
+ else if(sum >101){
+  $("input#action"+ i).val("Error");
+  $("input#6th"+ i).val("Error");
+  $("input#8th"+ i).val("Error");
+ }
+ else{
+  $("input#action"+ i).val("Error");
+  $("input#6th"+ i).val("Error");
+  $("input#8th"+ i).val("Error");
 
  }
-  $("input#fina"+i).val(sum);
+  $("input#fin"+i).val(sum.toFixed(2));
 }
+function calculateSum4($i) {
+    var sum = 0,
+    i = $i;
+    //iterate through each textboxes and add the values
+    $(".grade"+ i).each(function() {
+        //add only if the value is number
+        if (!isNaN(this.value) && this.value.length != 0) {
+            sum *= parseFloat(this.value);
+            $(this).css("background-color", "white");
+        }
+        else if (this.value.length != 0){
+            $(this).css("background-color", "rgba(255, 0, 0, 0.49)");
+        }
+        
+        
+         if(this.value >= 4){
+          $(this).css("background-color", "rgba(255, 0, 0, 0.49)");
+        }
+        
+        else{
+            $(this).css("background-color", "white");
+          
+        }
+        
+    });
+  }
+
+
+function calculateTotal($i) {
+    // Call both functions with the same parameter
+    calculateSum2($i);
+    calculateSum3($i);
+    i=$i;
+    // Get the values calculated by each function
+    var sum2 = parseFloat($("input#fin2" + i).val()); // Assuming the result of calculateSum2 is stored in an input field with id "fin2"
+    var sum3 = parseFloat($("input#fin3" + i).val()); // Assuming the result of calculateSum3 is stored in an input field with id "fin3"
+    // if (sum2 >=100) {
+    //   //sum2 += parseFloat(this.value)* "0.6";
+    //     sum2 = 60; // Set it to 60 as per your requirement
+    // }
+    // Calculate the total sum
+    var sum = sum2 + sum3;
+
+    // Assign grades based on the total sum if needed
+    // ...
+
+    // Assign grades based on the total sum if needed
+    if(sum >= 90 && sum<=100){
+  $("input#action"+ i).val("A+");
+  $("input#6th"+ i).val("4");
+  $("input#8th"+ i).val("12");
+ }
+ else if(sum >= 80 && sum<=89){
+  $("input#action"+ i).val("A");
+  $("input#6th"+ i).val("4");
+  $("input#8th"+ i).val("12");
+ }
+ else if(sum>=75 && sum<=79){
+  $("input#action"+ i).val("A-");
+  $("input#6th"+ i).val("4");
+  $("input#8th"+ i).val("10");
+ }
+ else if(sum>=70&&sum<=74){
+  $("input#action"+ i).val("B+");
+  $("input#6th"+ i).val("4");
+  $("input#8th"+ i).val("9");
+ }
+ else if(sum>=65&&sum<=69){
+  $("input#action"+ i).val("B");
+  $("input#6th"+ i).val("4");
+  $("input#8th"+ i).val("8");
+ }
+ else if(sum>=60&&sum<=64){
+  $("input#action"+ i).val("B-");
+  $("input#6th"+ i).val("4");
+  $("input#8th"+ i).val("7");
+ }
+ else if(sum>=55&&sum<=59){
+  $("input#action"+ i).val("C+");
+  $("input#6th"+ i).val("4");
+  $("input#8th"+ i).val("6");
+ }
+ else if(sum>=50&&sum<=54){
+  $("input#action"+ i).val("C");
+  $("input#6th"+ i).val("4");
+  $("input#8th"+ i).val("5");
+ }
+ else if(sum>=40&&sum<=49){
+  $("input#action"+ i).val("D");
+  $("input#6th"+ i).val("4");
+  $("input#8th"+ i).val("4");
+ }
+ else if(sum>=0&&sum<=39){
+  $("input#action"+ i).val("F");
+  $("input#6th"+ i).val("4");
+  $("input#8th"+ i).val("3");
+ }
+ else if(sum >101){
+  $("input#action"+ i).val("Error");
+  $("input#6th"+ i).val("Error");
+  $("input#8th"+ i).val("Error");
+ }
+ else{
+  $("input#action"+ i).val("Error");
+  $("input#6th"+ i).val("Error");
+  $("input#8th"+ i).val("Error");
+
+ }
+    // You can perform other actions with the total sum here
+}
+
+
 function calculateAVE() {
     var sum = 0;
     //iterate through each textboxes and add the values
@@ -381,7 +633,7 @@ function calculateAVE() {
         }
     });
  
-  $("input#tp").val(sum.toFixed(0));
+  $("input#tp").val(sum.toFixed(2));
 }
 function acts($i){
   var i = $i;
@@ -396,4 +648,5 @@ function acts($i){
     });
   
  }
+
     </script>

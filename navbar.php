@@ -9,10 +9,10 @@
           </button>
           <div class="container">
           <div class="col-md-2 text-right">
-          <img src="images/logo.jpg" style="height:100px;width:100px" alt="">
+          <img src="images/logo.png" style="height:100px;width:100px" alt="">
           </div>
           <div class="col-md-8">
-          <H3 style="color:white">DMLMHS RECORD MANAGEMENT SYSTEM</H3>
+          <H3 style="color:white">Smart U STUDENT MANAGEMENT SYSTEM</H3>
         </div>
         
         </div>

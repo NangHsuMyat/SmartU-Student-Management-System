@@ -18,10 +18,10 @@
   <table id="students" class="table table-bordered">
     <thead>
       <tr id="heads">
-        <th style="width:10%">LRN NO.</th>
+        <th style="width:10%">Student ID.</th>
         <th style="width:20%">Name</th>
         <th style="width:10%">Gender</th>
-        <th style="width:10%">Curriculum</th>
+        <th style="width:10%">Semester</th>
         <th style="width:10%"></th>
       </tr>
     </thead>
@@ -38,7 +38,7 @@
       <tr>
 
         <td><?php echo $row['LRN_NO'] ?></td>
-        <td><?php echo $row['LASTNAME'] . ' ' . $row['FIRSTNAME']. ' ' . $row['MIDDLENAME'] ?></td>
+        <td><?php echo $row['FIRSTNAME'] . ' ' . $row['MIDDLENAME']. ' ' . $row['LASTNAME'] ?></td>
         <td><?php echo $row['GENDER'] ?></td>
         <td><?php echo $row2['PROGRAM'] ?></td>
         <td><a class="btn btn-info" onclick='window.open("form137.php?id=<?php echo $row['STUDENT_ID'] ?>")'><i class="fa fa-fw fa-print"></i>Printable Report</a></td>

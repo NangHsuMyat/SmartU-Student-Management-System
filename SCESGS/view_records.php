@@ -25,7 +25,7 @@ if(!isset($_SESSION["id"]) || $_SESSION["id"] == '')
 							<th colspan="10" style="border-bottom: 1px solid;background-color: #f7b553;padding: 5px 0px;font-size: 45px;">Students Records</th>
 						</tr>
 						<tr>
-							<th width=15%" style="background-color: #f38b5a;border-bottom: 1px solid;padding: 5px 0px;">Picture</th>
+							<th width="15%" style="background-color: #f38b5a;border-bottom: 1px solid;padding: 5px 0px;">Picture</th>
 							<th width="15%" style="background-color: #f38b5a;border-bottom: 1px solid;padding: 5px 0px;">Name</th>
 							<th width="7%" style="background-color: #f38b5a;border-bottom: 1px solid;padding: 5px 0px;">First Grading</th>
 							<th width="7%" style="background-color: #f38b5a;border-bottom: 1px solid;padding: 5px 0px;">Second Grading</th>

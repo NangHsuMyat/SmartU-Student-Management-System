@@ -40,7 +40,7 @@
       <tr>
         
         <td><?php echo $row['LRN_NO'] ?></td>
-        <td><?php echo $row['LASTNAME'] . ' ' . $row['FIRSTNAME']. ' ' . $row['MIDDLENAME'] ?></td>
+        <td><?php echo $row['FIRSTNAME'] . ' ' . $row['MIDDLENAME']. ' ' . $row['LASTNAME'] ?></td>
         <td><?php echo $row['GENDER'] ?></td>
         <td><?php echo $row['PROGRAM'] ?></td>
         <td><center><input type="checkbox" name="id[]" class="checkitems" value="<?php echo $row['STUDENT_ID'] ?>"></center></td>

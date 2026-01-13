@@ -1,5 +1,5 @@
 
-          <h3 class="page-header">Grade <small>section</small></h3> 
+<h3 class="page-header">Grade <small>section</small></h3> 
       <?php
             include 'new_grade.php';
                 ?> 

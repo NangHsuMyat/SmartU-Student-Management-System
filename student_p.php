@@ -31,7 +31,7 @@
      ?>
      <div class="container">
          <div class="col-md-12">
-         <form method="post"">
+         <form method="post">
          <input type="hidden" name="id" value="<?php echo $_GET['id'] ?>"
 
          <div class="row">
@@ -48,7 +48,7 @@
          </div>
          <div class="row">
          <div class="col-md-2 text-right">
-         <label>LRN:</label>
+         <label>Student ID:</label>
          </div>
          <div class="col-md-2 text-center">
           <input type="text" maxlength="12" class="form-control input-xs"  name="lrn" value="<?php echo $row['LRN_NO'] ?>"
@@ -64,14 +64,8 @@
          <label>Name:</label>
          </div>
          <div class="col-md-2 text-center">
-         <input type="text" class="form-control input-xs"  name="lname" value="<?php echo $row['LASTNAME'] ?>"
+         <input type="text" class="form-control input-xs"  name="fname" value="<?php echo $row['FIRSTNAME'] ?>"
          <br>
-          <label style="font-size:10px">(Last name)</label>
-            
-          </div>
-          <div class="col-md-2 text-center">
-          <input type="text" class="form-control input-xs"  name="fname" value="<?php echo $row['FIRSTNAME'] ?>"
-          <br>
           <label style="font-size:10px">(First name)</label>
             
           </div>
@@ -79,6 +73,12 @@
           <input type="text" class="form-control input-xs"  name="mname" value="<?php echo $row['MIDDLENAME'] ?>"
           <br>
           <label style="font-size:10px">(Middle name)</label>
+            
+          </div>
+          <div class="col-md-2 text-center">
+          <input type="text" class="form-control input-xs"  name="lname" value="<?php echo $row['LASTNAME'] ?>"
+          <br>
+          <label style="font-size:10px">(Last name)</label>
             
           </div>
 
@@ -174,7 +174,7 @@
 
         <div class="row">
          <div class="col-md-2 text-right">
-         <label>Intermediate Course Completed:</label>
+         <label>Matriculation Completed:</label>
          </div>
          <div class="col-md-4 text-center">
           <textarea type="text" class="form-control input-xs"  name="icc" ><?php echo $row['INT_COURSE_COMP'] ?></textarea>
@@ -184,13 +184,25 @@
           </div>
 
          </div>
-
+         
          <div class="row">
          <div class="col-md-2 text-right">
-         <label>Total no. of years:</label>
+         <label>Total No of Year:</label>
          </div>
          <div class="col-md-2 text-center">
-          <input type="number" class="form-control input-xs"  name="tny" value="<?php echo $row['TOTAL_NO_OF_YEARS'] ?>"
+          <input type="text" class="form-control input-xs"  name="tny" value="<?php echo $row['TOTAL_NO_OF_YEARS'] ?>"
+          <br>
+          <label></label>
+            
+          </div>
+
+         </div>
+         <div class="row">
+         <div class="col-md-2 text-right">
+         <label>Matriculation Roll No:</label>
+         </div>
+         <div class="col-md-2 text-center">
+          <input type="text" class="form-control input-xs"  name="mrn" value="<?php echo $row['Mar_Roll_No'] ?>"
           <br>
           <label></label>
             
@@ -212,7 +224,7 @@
 
          <div class="row">
          <div class="col-md-2 text-right">
-         <label>General Average:</label>
+         <label>Matriculation Score:</label>
          </div>
          <div class="col-md-2 text-center">
           <input type="number" class="form-control input-xs"  name="ave" value="<?php echo $row['GEN_AVE'] ?>"
